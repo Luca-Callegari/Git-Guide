@@ -21,6 +21,7 @@ Da leggere insieme a `guida-git-base.md` e `guida-git-github.md`, che coprono i 
 
 ---
 
+
 ## 1. Concetto chiave: fetch vs pull vs push
 
 Prima di tutto, tre parole che si confondono facilmente:
@@ -117,6 +118,27 @@ Qui non c'è nessun `:dst` esplicito: significa "scarica `main` dal remote e fon
 | `git pull --allow-unrelated-histories` | vedi sezione 7 | Permette di unire due storie che non hanno un antenato comune |
 
 ---
+
+### 4.1 Caso d'uso di `git fetch origin`  —  vedere modifiche fatte su github in locale prima di fare merge nella propria Working Area
+
+```bash
+# 1. Scarica gli aggiornamenti
+git fetch origin
+
+# 2. Vedi quali branch sono cambiati
+git branch -r                    # Elenca i branch remoti
+
+# 3. Vedi i commit nuovi
+git log origin/main --oneline    # Guarda i commit su origin/main
+git log HEAD..origin/main --oneline  # Cosa c'è di nuovo che tu non hai
+
+# 4. Vedi le differenze
+git diff HEAD origin/main        # Confronta il tuo lavoro con il remoto
+
+# 5. Solo ora decidi se fare il merge
+git merge origin/main            # Ora unisci (equivale a git pull)
+
+```
 
 ## 5. Trasferire un singolo file (non tutto il branch)
 
