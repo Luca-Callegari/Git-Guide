@@ -9,3 +9,4 @@
 Attenzione che nel secondo blocco dò per scontato che l'utente abbia già un
 account GitHub, altrimenti può crearsene facilmente uno da solo.
 
+Buona giornata :)
