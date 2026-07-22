@@ -257,3 +257,5 @@ git push -u origin main   # ✅ funziona ANCORA con la STESSA SSH
 
 **L'unica condizione:**
 La SSH funziona per tutti i repository che **appartengono al tuo account GitHub** (o a cui hai permessi di scrittura).
+
+---
