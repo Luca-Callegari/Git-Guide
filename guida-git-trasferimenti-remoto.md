@@ -196,10 +196,18 @@ Crea il branch `nome-branch` anche sul remoto (se non esiste già) e lo collega 
 
 ```bash
 git fetch origin
-git switch nome-branch
+git switch nome-branch origin/nome-branch
 ```
-
 Da Git 2.23 in poi, se esiste un solo remote e il branch `origin/nome-branch` esiste, `git switch nome-branch` (o il più vecchio `git checkout nome-branch`) lo crea automaticamente in locale già agganciato in tracking — non serve `git checkout -b`.
+
+**Attenzione:** questa forma senza `-c` funziona solo perché in questo caso specifico Git indovina che vuoi creare il branch (non trova `nome-branch` in locale, vede che esiste `origin/nome-branch`, e si comporta come se avessi scritto `-c`). Non è il comportamento normale di `git switch nome-branch`: se il branch esistesse già in locale, quel comando si limiterebbe a spostarti lì, senza creare nulla. `-c` invece è sempre esplicito: forza la creazione, e fallisce con un errore se il branch esiste già.
+
+Forma esplicita, se preferisci essere inequivocabile (fa esattamente la stessa cosa, ma dichiarando l'intento invece di lasciarlo dedurre a Git):
+
+```bash
+git fetch origin
+git switch -c nome-branch origin/nome-branch
+```
 
 Forma esplicita, se preferisci essere inequivocabile:
 
